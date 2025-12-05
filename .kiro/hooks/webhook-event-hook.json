@@ -1,0 +1,29 @@
+{
+  "name": "GitHub Webhook Event Handler",
+  "description": "Triggers when a GitHub Actions webhook is received to process pipeline failures",
+  "enabled": true,
+  "trigger": {
+    "type": "on_message",
+    "pattern": "webhook_received"
+  },
+  "action": {
+    "type": "send_message",
+    "message": "A GitHub Actions webhook has been received indicating a pipeline failure. Please process this failure event:\n\n1. Extract the workflow name, repository, commit SHA, and failure timestamp from the webhook payload\n2. Validate the webhook signature using HMAC-SHA256\n3. Queue the failure event for processing\n4. Persist the event to the database\n5. Trigger the log parsing workflow\n\nWebhook payload: {{message}}\n\nFollow the NecroPipeline workflow to resurrect this failed pipeline. The spirits await your command..."
+  },
+  "context": {
+    "includeFiles": [
+      ".kiro/steering/failure-patterns.md",
+      ".kiro/steering/fix-generation-prompts.md"
+    ],
+    "includeSpecs": [
+      ".kiro/specs/necro-pipeline/requirements.md",
+      ".kiro/specs/necro-pipeline/design.md"
+    ]
+  },
+  "metadata": {
+    "category": "pipeline-monitoring",
+    "priority": "high",
+    "requirements": ["1.1", "1.2", "1.3", "1.4", "1.5"],
+    "components": ["Pipeline Monitor", "Log Parser"]
+  }
+}

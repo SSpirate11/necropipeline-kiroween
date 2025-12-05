@@ -1,0 +1,444 @@
+.failure-card {
+  background: var(--bg-card);
+  border-radius: 16px;
+  padding: 1.75rem;
+  margin-bottom: 1.25rem;
+  border: 1px solid var(--border);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Hover glow effect for spooky mode */
+body.spooky-mode .failure-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 50% 50%, 
+    rgba(168, 85, 247, 0.08) 0%, 
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+
+.failure-card:hover::before {
+  opacity: 1;
+}
+
+.failure-card:hover {
+  border-color: var(--purple);
+  box-shadow: 
+    0 20px 40px var(--shadow),
+    0 0 0 1px var(--purple),
+    0 0 40px var(--purple-glow);
+  transform: translateY(-4px) scale(1.01);
+}
+
+/* Resurrected state */
+body.spooky-mode .failure-card.resurrected {
+  border-color: var(--green);
+  background: linear-gradient(135deg, var(--bg-card) 0%, rgba(34, 197, 94, 0.05) 100%);
+}
+
+body.spooky-mode .failure-card.resurrected::before {
+  background: radial-gradient(circle at 50% 50%, 
+    rgba(34, 197, 94, 0.08) 0%, 
+    transparent 70%
+  );
+}
+
+body.spooky-mode .failure-card.resurrected:hover {
+  box-shadow: 
+    0 20px 40px var(--shadow),
+    0 0 0 1px var(--green),
+    0 0 40px var(--green-glow);
+}
+
+/* Failed state */
+body.spooky-mode .failure-card.failed {
+  border-color: var(--red);
+}
+
+body.spooky-mode .failure-card.failed::before {
+  background: radial-gradient(circle at 50% 50%, 
+    rgba(239, 68, 68, 0.08) 0%, 
+    transparent 70%
+  );
+}
+
+body.spooky-mode .failure-card.failed:hover {
+  box-shadow: 
+    0 20px 40px var(--shadow),
+    0 0 0 1px var(--red),
+    0 0 40px var(--red-glow);
+}
+
+.failure-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.25rem;
+  gap: 1rem;
+}
+
+.failure-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.failure-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+}
+
+body.spooky-mode .failure-title {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.failure-repo {
+  color: var(--text-dim);
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-top: 0.25rem;
+}
+
+.failure-type-chip {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  background: rgba(168, 85, 247, 0.15);
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--purple);
+  border: 1px solid rgba(168, 85, 247, 0.2);
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+
+body.spooky-mode .failure-type-chip {
+  box-shadow: 0 0 12px var(--purple-glow);
+}
+
+/* Status Badge */
+.status-badge {
+  padding: 0.5rem 1rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  flex-shrink: 0;
+}
+
+.status-badge.pending { 
+  background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+  color: white;
+}
+
+.status-badge.parsing { 
+  background: linear-gradient(135deg, var(--purple) 0%, var(--purple-dark) 100%);
+  color: white;
+}
+
+body.spooky-mode .status-badge.parsing {
+  box-shadow: 0 4px 12px var(--purple-glow);
+}
+
+.status-badge.fixing { 
+  background: linear-gradient(135deg, var(--orange) 0%, var(--orange-dark) 100%);
+  color: white;
+}
+
+body.spooky-mode .status-badge.fixing {
+  animation: pulse-badge 2s infinite;
+  box-shadow: 0 4px 12px var(--orange-glow);
+}
+
+@keyframes pulse-badge {
+  0%, 100% { 
+    transform: scale(1);
+    box-shadow: 0 4px 12px var(--orange-glow);
+  }
+  50% { 
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px var(--orange-glow);
+  }
+}
+
+.status-badge.pr_created { 
+  background: linear-gradient(135deg, var(--purple-dark) 0%, #6d28d9 100%);
+  color: white;
+}
+
+body.spooky-mode .status-badge.pr_created {
+  box-shadow: 0 4px 12px var(--purple-glow);
+}
+
+.status-badge.resurrected { 
+  background: linear-gradient(135deg, var(--green) 0%, #16a34a 100%);
+  color: white;
+}
+
+body.spooky-mode .status-badge.resurrected {
+  box-shadow: 0 4px 12px var(--green-glow);
+}
+
+.status-badge.failed { 
+  background: linear-gradient(135deg, var(--red) 0%, #dc2626 100%);
+  color: white;
+}
+
+body.spooky-mode .status-badge.failed {
+  box-shadow: 0 4px 12px var(--red-glow);
+}
+
+.failure-details {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.failure-error {
+  color: var(--text-dim);
+  font-size: 0.875rem;
+  font-family: 'SF Mono', 'Monaco', 'Courier New', monospace;
+  margin: 0.75rem 0;
+  padding: 1rem;
+  background: var(--bg-darker);
+  border-radius: 12px;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  line-height: 1.6;
+}
+
+.fix-explanation {
+  margin: 1rem 0;
+  padding: 1.25rem;
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.05) 0%, rgba(168, 85, 247, 0.02) 100%);
+  border-radius: 12px;
+  border: 1px solid rgba(168, 85, 247, 0.2);
+}
+
+body.spooky-mode .fix-explanation {
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.15);
+}
+
+.explanation-title {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--purple);
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.explanation-content {
+  margin-bottom: 0.75rem;
+}
+
+.explanation-text {
+  color: var(--text);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  margin: 0;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.failure-time {
+  color: var(--text-dim);
+  font-size: 0.8125rem;
+  margin-top: 0.75rem;
+  font-weight: 500;
+}
+
+.pr-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--green);
+  text-decoration: none;
+  font-weight: 600;
+  margin-top: 0.75rem;
+  padding: 0.5rem 1rem;
+  background: rgba(34, 197, 94, 0.1);
+  border-radius: 8px;
+  border: 1px solid rgba(34, 197, 94, 0.2);
+  transition: all 0.3s;
+}
+
+.pr-link:hover {
+  background: rgba(34, 197, 94, 0.2);
+  border-color: var(--green);
+  transform: translateX(4px);
+}
+
+body.spooky-mode .pr-link:hover {
+  box-shadow: 0 0 20px var(--green-glow);
+}
+
+.confidence-score {
+  display: inline-block;
+  padding: 0.375rem 0.75rem;
+  background: rgba(34, 197, 94, 0.15);
+  border-radius: 8px;
+  color: var(--green);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  margin-left: 0.75rem;
+  border: 1px solid rgba(34, 197, 94, 0.2);
+}
+
+body.spooky-mode .confidence-score {
+  box-shadow: 0 0 15px var(--green-glow);
+}
+
+/* Spooky Icons */
+body.spooky-mode .tombstone-icon {
+  font-size: 2rem;
+  display: inline-block;
+  animation: tombstone-shake 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 10px var(--purple-glow));
+}
+
+@keyframes tombstone-shake {
+  0%, 100% { transform: rotate(0deg); }
+  10% { transform: rotate(-2deg); }
+  20% { transform: rotate(2deg); }
+  30% { transform: rotate(-2deg); }
+  40% { transform: rotate(2deg); }
+  50% { transform: rotate(0deg); }
+}
+
+body.spooky-mode .ghost-icon {
+  font-size: 2rem;
+  display: inline-block;
+  animation: ghost-haunt 4s ease-in-out infinite;
+  filter: drop-shadow(0 0 15px var(--orange-glow));
+}
+
+@keyframes ghost-haunt {
+  0%, 100% { 
+    transform: translateY(0) translateX(0) scale(1); 
+    opacity: 0.9; 
+  }
+  25% { 
+    transform: translateY(-15px) translateX(8px) scale(1.1); 
+    opacity: 1; 
+  }
+  50% { 
+    transform: translateY(-8px) translateX(-8px) scale(0.95); 
+    opacity: 0.7; 
+  }
+  75% { 
+    transform: translateY(-20px) translateX(8px) scale(1.05); 
+    opacity: 1; 
+  }
+}
+
+/* Normal Mode Overrides - Production Grade */
+body.normal-mode .failure-card {
+  box-shadow: 
+    0 4px 6px -1px rgba(0, 0, 0, 0.08),
+    0 2px 4px -1px rgba(0, 0, 0, 0.04);
+  border: 1px solid var(--border);
+  background: linear-gradient(135deg, #ffffff 0%, #fefefe 100%);
+}
+
+body.normal-mode .failure-card::before {
+  display: none;
+}
+
+body.normal-mode .failure-card:hover {
+  box-shadow: 
+    0 20px 25px -5px rgba(0, 0, 0, 0.08),
+    0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  transform: translateY(-4px);
+  border-color: var(--primary);
+}
+
+body.normal-mode .failure-card.resurrected {
+  border-left: 4px solid var(--green);
+  background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
+}
+
+body.normal-mode .failure-card.failed {
+  border-left: 4px solid var(--red);
+}
+
+body.normal-mode .status-badge {
+  box-shadow: 
+    0 2px 4px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+body.normal-mode .status-badge.pending {
+  background: linear-gradient(135deg, #9ca3af 0%, #6b7280 100%);
+}
+
+body.normal-mode .status-badge.parsing {
+  background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%);
+}
+
+body.normal-mode .status-badge.fixing {
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+  animation: none;
+}
+
+body.normal-mode .status-badge.pr_created {
+  background: linear-gradient(135deg, #5eead4 0%, #14b8a6 100%);
+}
+
+body.normal-mode .status-badge.resurrected {
+  background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+}
+
+body.normal-mode .status-badge.failed {
+  background: linear-gradient(135deg, #f87171 0%, #ef4444 100%);
+}
+
+body.normal-mode .failure-type {
+  box-shadow: 
+    0 2px 4px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+body.normal-mode .failure-error {
+  background: #f9fafb;
+  border: 1px solid var(--border);
+}
+
+body.normal-mode .confidence-score {
+  box-shadow: 
+    0 2px 4px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+body.normal-mode .pr-link {
+  box-shadow: 
+    0 2px 4px rgba(0, 0, 0, 0.06);
+}
+
+body.normal-mode .pr-link:hover {
+  box-shadow: 
+    0 4px 6px -1px rgba(0, 0, 0, 0.08);
+}
+
+body.normal-mode .tombstone-icon,
+body.normal-mode .ghost-icon {
+  animation: none;
+  filter: none;
+}

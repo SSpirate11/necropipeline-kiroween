@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>NecroPipeline Dashboard Test</title>
+    <style>
+        body { font-family: Arial; padding: 20px; background: #1a1a1a; color: #fff; }
+        .success { color: #0f0; }
+        .error { color: #f00; }
+        pre { background: #000; padding: 10px; overflow: auto; }
+    </style>
+</head>
+<body>
+    <h1>🎃 NecroPipeline Dashboard Test</h1>
+    
+    <h2>API Tests</h2>
+    <div id="results"></div>
+
+    <script>
+        const API_BASE = 'http://localhost:3001/api';
+        const results = document.getElementById('results');
+
+        async function testAPI() {
+            // Test 1: Statistics
+            try {
+                results.innerHTML += '<h3>Test 1: Statistics</h3>';
+                const statsRes = await fetch(`${API_BASE}/statistics`);
+                const stats = await statsRes.json();
+                results.innerHTML += `<div class="success">✓ Statistics loaded</div>`;
+                results.innerHTML += `<pre>${JSON.stringify(stats, null, 2)}</pre>`;
+            } catch (error) {
+                results.innerHTML += `<div class="error">✗ Statistics failed: ${error.message}</div>`;
+            }
+
+            // Test 2: Failures
+            try {
+                results.innerHTML += '<h3>Test 2: Failures</h3>';
+                const failuresRes = await fetch(`${API_BASE}/failures?limit=5`);
+                const failuresData = await failuresRes.json();
+                results.innerHTML += `<div class="success">✓ Failures loaded: ${failuresData.failures?.length || 0} items</div>`;
+                results.innerHTML += `<pre>${JSON.stringify(failuresData, null, 2).substring(0, 500)}...</pre>`;
+            } catch (error) {
+                results.innerHTML += `<div class="error">✗ Failures failed: ${error.message}</div>`;
+            }
+
+            // Test 3: WebSocket
+            try {
+                results.innerHTML += '<h3>Test 3: WebSocket</h3>';
+                const ws = new WebSocket('ws://localhost:3001/ws');
+                
+                ws.onopen = () => {
+                    results.innerHTML += `<div class="success">✓ WebSocket connected</div>`;
+                };
+                
+                ws.onerror = (error) => {
+                    results.innerHTML += `<div class="error">✗ WebSocket error: ${error}</div>`;
+                };
+                
+                ws.onmessage = (event) => {
+                    results.innerHTML += `<div class="success">✓ WebSocket message: ${event.data.substring(0, 100)}</div>`;
+                };
+            } catch (error) {
+                results.innerHTML += `<div class="error">✗ WebSocket failed: ${error.message}</div>`;
+            }
+        }
+
+        testAPI();
+    </script>
+</body>
+</html>

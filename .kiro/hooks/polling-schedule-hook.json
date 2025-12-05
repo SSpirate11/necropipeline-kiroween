@@ -1,0 +1,47 @@
+{
+  "name": "GitHub Actions Polling Scheduler",
+  "description": "Periodically polls GitHub Actions API to check for pipeline failures when webhooks are not available",
+  "enabled": false,
+  "trigger": {
+    "type": "schedule",
+    "interval": "60s",
+    "comment": "Polls every 60 seconds (configurable via POLLING_INTERVAL env var)"
+  },
+  "action": {
+    "type": "send_message",
+    "message": "Time to check for pipeline failures via GitHub Actions API polling.\n\n1. Query the GitHub Actions API for recent workflow runs\n2. Filter for failed workflows since the last poll\n3. For each new failure, create a failure event\n4. Queue the failure events for processing\n5. Persist events to the database\n\nUse the Octokit client with the configured GitHub token. The polling interval is {{interval}} seconds.\n\nThe ancient spirits sense disturbances in the CI/CD realm. Let us investigate..."
+  },
+  "context": {
+    "includeFiles": [
+      ".kiro/steering/failure-patterns.md",
+      ".kiro/steering/fix-generation-prompts.md"
+    ],
+    "includeSpecs": [
+      ".kiro/specs/necro-pipeline/requirements.md",
+      ".kiro/specs/necro-pipeline/design.md"
+    ]
+  },
+  "configuration": {
+    "pollingInterval": {
+      "type": "number",
+      "default": 60,
+      "min": 30,
+      "max": 300,
+      "description": "Polling interval in seconds (30-300)",
+      "envVar": "POLLING_INTERVAL"
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "Enable polling mode (use when webhooks are not available)",
+      "envVar": "POLLING_ENABLED"
+    }
+  },
+  "metadata": {
+    "category": "pipeline-monitoring",
+    "priority": "medium",
+    "requirements": ["1.1", "6.5"],
+    "components": ["Pipeline Monitor"],
+    "notes": "This hook is disabled by default. Enable it when webhook integration is not possible."
+  }
+}

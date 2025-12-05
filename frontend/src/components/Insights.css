@@ -1,0 +1,286 @@
+.insights-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 20px var(--shadow);
+  transition: all 0.3s ease;
+}
+
+body.spooky-mode .insights-card {
+  background: var(--bg-card);
+  border-color: rgba(168, 85, 247, 0.2);
+  box-shadow: 
+    0 4px 20px rgba(0, 0, 0, 0.5),
+    0 0 30px rgba(168, 85, 247, 0.1);
+}
+
+.insights-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px var(--shadow);
+}
+
+body.spooky-mode .insights-card:hover {
+  box-shadow: 
+    0 6px 25px rgba(0, 0, 0, 0.6),
+    0 0 40px rgba(168, 85, 247, 0.15);
+}
+
+.insights-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+/* Pie Chart */
+.pie-chart-container {
+  width: 100%;
+  max-width: 280px;
+  margin: 0 auto;
+}
+
+.pie-chart {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3));
+}
+
+body.spooky-mode .pie-chart {
+  filter: 
+    drop-shadow(0 2px 8px rgba(0, 0, 0, 0.5))
+    drop-shadow(0 0 20px rgba(168, 85, 247, 0.2));
+}
+
+.slice-path {
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.slice-path:hover {
+  opacity: 1 !important;
+  filter: brightness(1.2);
+  transform-origin: center;
+}
+
+body.spooky-mode .slice-path:hover {
+  filter: 
+    brightness(1.3)
+    drop-shadow(0 0 10px currentColor);
+}
+
+.center-hole {
+  transition: all 0.3s ease;
+}
+
+.center-text {
+  font-size: 24px;
+  font-weight: 700;
+  transition: all 0.3s ease;
+}
+
+body.spooky-mode .center-text {
+  text-shadow: 0 0 10px rgba(168, 85, 247, 0.5);
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.center-label {
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { 
+    opacity: 1;
+    filter: drop-shadow(0 0 5px rgba(168, 85, 247, 0.3));
+  }
+  50% { 
+    opacity: 0.8;
+    filter: drop-shadow(0 0 15px rgba(168, 85, 247, 0.6));
+  }
+}
+
+/* Legend */
+.legend {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.legend-item:hover {
+  background: rgba(168, 85, 247, 0.05);
+  transform: translateX(4px);
+}
+
+body.spooky-mode .legend-item:hover {
+  background: rgba(168, 85, 247, 0.1);
+  box-shadow: 0 0 15px rgba(168, 85, 247, 0.1);
+}
+
+.legend-color {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  transition: all 0.2s ease;
+}
+
+.legend-item:hover .legend-color {
+  transform: scale(1.2);
+  box-shadow: 0 2px 8px currentColor;
+}
+
+body.spooky-mode .legend-color {
+  box-shadow: 
+    0 2px 4px rgba(0, 0, 0, 0.3),
+    0 0 8px currentColor;
+}
+
+.legend-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex: 1;
+  gap: 0.5rem;
+}
+
+.legend-name {
+  font-size: 0.875rem;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.legend-value {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+body.spooky-mode .legend-value {
+  color: var(--purple);
+  text-shadow: 0 0 5px rgba(168, 85, 247, 0.3);
+}
+
+/* Insights Stats */
+.insights-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+body.spooky-mode .insights-stats {
+  border-top-color: rgba(168, 85, 247, 0.15);
+}
+
+.insight-stat {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  background: rgba(168, 85, 247, 0.03);
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+body.spooky-mode .insight-stat {
+  background: rgba(168, 85, 247, 0.05);
+  border: 1px solid rgba(168, 85, 247, 0.1);
+}
+
+.insight-stat:hover {
+  background: rgba(168, 85, 247, 0.08);
+  transform: scale(1.02);
+}
+
+body.spooky-mode .insight-stat:hover {
+  background: rgba(168, 85, 247, 0.1);
+  box-shadow: 0 0 15px rgba(168, 85, 247, 0.15);
+}
+
+.insight-icon {
+  font-size: 1.5rem;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+body.spooky-mode .insight-icon {
+  animation: float-slow 3s ease-in-out infinite;
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.insight-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.insight-label {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+.insight-value {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+body.spooky-mode .insight-value {
+  color: var(--purple);
+  text-shadow: 0 0 10px rgba(168, 85, 247, 0.3);
+}
+
+/* Empty State */
+.empty-state {
+  padding: 2rem;
+  text-align: center;
+  color: var(--text-dim);
+  font-style: italic;
+}
+
+body.spooky-mode .empty-state {
+  color: var(--purple);
+  text-shadow: 0 0 5px rgba(168, 85, 247, 0.2);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .insights-card {
+    padding: 1rem;
+  }
+
+  .pie-chart-container {
+    max-width: 220px;
+  }
+
+  .insights-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .center-text {
+    font-size: 20px;
+  }
+}

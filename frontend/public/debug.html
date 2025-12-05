@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Debug NecroPipeline API</title>
+    <style>
+        body { 
+            font-family: monospace; 
+            padding: 20px; 
+            background: #000; 
+            color: #0f0; 
+        }
+        .test { margin: 20px 0; padding: 10px; border: 1px solid #0f0; }
+        .success { color: #0f0; }
+        .error { color: #f00; }
+        pre { background: #111; padding: 10px; overflow: auto; max-height: 300px; }
+        button { background: #0f0; color: #000; padding: 10px; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>🎃 NecroPipeline API Debug</h1>
+    <button onclick="runTests()">Run Tests</button>
+    <div id="output"></div>
+
+    <script>
+        const output = document.getElementById('output');
+
+        function log(msg, isError = false) {
+            const div = document.createElement('div');
+            div.className = isError ? 'error' : 'success';
+            div.textContent = msg;
+            output.appendChild(div);
+        }
+
+        function logPre(data) {
+            const pre = document.createElement('pre');
+            pre.textContent = JSON.stringify(data, null, 2);
+            output.appendChild(pre);
+        }
+
+        async function runTests() {
+            output.innerHTML = '';
+            
+            // Test 1: Can we reach the API?
+            log('Test 1: Checking API connectivity...');
+            try {
+                const res = await fetch('http://localhost:3001/api/statistics');
+                log(`✓ API responded with status: ${res.status}`);
+                const data = await res.json();
+                log(`✓ Statistics: ${data.totalFailures} failures`);
+                logPre(data);
+            } catch (e) {
+                log(`✗ API Error: ${e.message}`, true);
+            }
+
+            // Test 2: Can we get failures?
+            log('\nTest 2: Fetching failures...');
+            try {
+                const res = await fetch('http://localhost:3001/api/failures?limit=3');
+                log(`✓ Failures API responded with status: ${res.status}`);
+                const data = await res.json();
+                log(`✓ Got ${data.failures?.length || 0} failures out of ${data.total} total`);
+                if (data.failures && data.failures.length > 0) {
+                    log(`✓ First failure: ${data.failures[0].workflowName}`);
+                    logPre(data.failures[0]);
+                }
+            } catch (e) {
+                log(`✗ Failures Error: ${e.message}`, true);
+            }
+
+            // Test 3: WebSocket
+            log('\nTest 3: Testing WebSocket...');
+            try {
+                const ws = new WebSocket('ws://localhost:3001/ws');
+                ws.onopen = () => log('✓ WebSocket connected');
+                ws.onerror = (e) => log(`✗ WebSocket error: ${e}`, true);
+                ws.onmessage = (e) => log(`✓ WebSocket message: ${e.data.substring(0, 100)}`);
+                setTimeout(() => ws.close(), 5000);
+            } catch (e) {
+                log(`✗ WebSocket Error: ${e.message}`, true);
+            }
+        }
+
+        // Auto-run on load
+        runTests();
+    </script>
+</body>
+</html>

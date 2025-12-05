@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>NecroPipeline API Test</title>
+    <style>
+        body { font-family: monospace; padding: 20px; background: #1a1a1a; color: #0f0; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; background: #333; color: #0f0; border: 1px solid #0f0; }
+        pre { background: #000; padding: 10px; overflow: auto; max-height: 500px; }
+        .error { color: #f00; }
+        .success { color: #0f0; }
+    </style>
+</head>
+<body>
+    <h1>🎃 NecroPipeline API Test</h1>
+    
+    <div>
+        <button onclick="testFailures()">Test /api/failures</button>
+        <button onclick="testStatistics()">Test /api/statistics</button>
+        <button onclick="testLeaderboard()">Test /api/leaderboard</button>
+    </div>
+    
+    <div id="status"></div>
+    <pre id="output"></pre>
+    
+    <script>
+        const API_BASE = 'http://localhost:3001/api';
+        
+        async function testFailures() {
+            const status = document.getElementById('status');
+            const output = document.getElementById('output');
+            
+            status.innerHTML = 'Fetching failures...';
+            
+            try {
+                const response = await fetch(`${API_BASE}/failures?limit=5`);
+                const data = await response.json();
+                
+                status.innerHTML = `<span class="success">✅ Success! Got ${data.failures?.length || 0} failures</span>`;
+                output.textContent = JSON.stringify(data, null, 2);
+            } catch (error) {
+                status.innerHTML = `<span class="error">❌ Error: ${error.message}</span>`;
+                output.textContent = error.stack;
+            }
+        }
+        
+        async function testStatistics() {
+            const status = document.getElementById('status');
+            const output = document.getElementById('output');
+            
+            status.innerHTML = 'Fetching statistics...';
+            
+            try {
+                const response = await fetch(`${API_BASE}/statistics`);
+                const data = await response.json();
+                
+                status.innerHTML = `<span class="success">✅ Success! Total failures: ${data.totalFailures}</span>`;
+                output.textContent = JSON.stringify(data, null, 2);
+            } catch (error) {
+                status.innerHTML = `<span class="error">❌ Error: ${error.message}</span>`;
+                output.textContent = error.stack;
+            }
+        }
+        
+        async function testLeaderboard() {
+            const status = document.getElementById('status');
+            const output = document.getElementById('output');
+            
+            status.innerHTML = 'Fetching leaderboard...';
+            
+            try {
+                const response = await fetch(`${API_BASE}/leaderboard`);
+                const data = await response.json();
+                
+                status.innerHTML = `<span class="success">✅ Success! Got ${data.length} entries</span>`;
+                output.textContent = JSON.stringify(data, null, 2);
+            } catch (error) {
+                status.innerHTML = `<span class="error">❌ Error: ${error.message}</span>`;
+                output.textContent = error.stack;
+            }
+        }
+        
+        // Auto-run on load
+        window.onload = () => testFailures();
+    </script>
+</body>
+</html>

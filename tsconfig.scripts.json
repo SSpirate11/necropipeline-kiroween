@@ -1,0 +1,20 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "noUnusedLocals": false,
+    "noUnusedParameters": false
+  },
+  "include": [
+    "test-*.ts",
+    "*-test.ts",
+    "demo-*.ts",
+    "list-*.ts",
+    "simple-*.ts",
+    "quick-*.ts",
+    "manual-*.ts",
+    "clean-*.ts",
+    "fix-*.ts"
+  ],
+  "exclude": ["node_modules", "dist", "src"]
+}
